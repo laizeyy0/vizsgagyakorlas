@@ -7,7 +7,7 @@ using WebShop_Manager.WebShop.DTO;
 
 namespace WebShop_Manager.WebShop.Logic
 {
-    public class ProductsCsvReader
+    public class CsvReader
     {
         public static (List<Product>, List<Category>) ProductReader(string path)
         {
@@ -95,7 +95,7 @@ namespace WebShop_Manager.WebShop.Logic
                         Order order = new Order();
                         order.OrderId = orderId++;
                         order.OrderNumber = orderNumber;
-                        order.OrderDate = DateTime.ParseExact(datas[1],"yyyy-MM-dd",CultureInfo.InvariantCulture);
+                        order.OrderDate = DateTime.ParseExact(datas[1],"yyyy-mm-dd",CultureInfo.InvariantCulture);
                         order.Customer = currentCustomer.CustomerId;
                         OrderDictionary.Add(orderNumber, order);
                         OrderList.Add(order);
