@@ -95,26 +95,18 @@ namespace WebShop_Manager.WebShop.Logic
                         Order order = new Order();
                         order.OrderId = orderId++;
                         order.OrderNumber = orderNumber;
-                        order.OrderDate = DateTime.ParseExact(datas[1],"yyyy-mm-dd",CultureInfo.InvariantCulture);
+                        order.OrderDate = DateTime.ParseExact(datas[1],"yyyy-MM-dd",CultureInfo.InvariantCulture);
                         order.Customer = currentCustomer.CustomerId;
                         OrderDictionary.Add(orderNumber, order);
                         OrderList.Add(order);
                     }
-
                     Order currentOrder = OrderDictionary[orderNumber];
-
                     OrderItem orderItem = new OrderItem();
-
                     orderItem.Order = currentOrder.OrderId;
-
                     Product currentProduct = ProductDictionary[datas[5]];
-
                     orderItem.Product = currentProduct.ProductId;
-
                     orderItem.Quantity = int.Parse(datas[6]);
-
                     orderItem.UnitPrice = decimal.Parse(datas[7],CultureInfo.InvariantCulture);
-
                     OrderItemList.Add(orderItem);
                 }
             }
